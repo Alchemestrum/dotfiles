@@ -1,0 +1,14 @@
+[SddmGreeterTheme]
+Name=Hacker Theme
+Description=A hacker theme for SDDM with a Matrix digital rain effect
+Author=Qaddoumi (fork by DionatanFelipe)
+Copyright=(c) Qaddoumi, DionatanFelipe
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/DionatanFelipe/sddm-hacker-theme/
+Screenshot=screenshot.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=hacker-theme
+QtVersion=6

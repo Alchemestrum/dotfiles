@@ -1,0 +1,495 @@
+/**
+ * @name system24
+ * @description a tui-style discord theme.
+ * @author refact0r
+ * @version 2.1.0
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/system24
+ * @source https://github.com/refact0r/system24/blob/master/theme/system24.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+ * @donate https://ko-fi.com/refact0r
+*/
+
+/* import theme modules */
+@import url('https://refact0r.github.io/system24/build/system24.css');
+
+body {
+    /* font, change to '' for default discord font */
+    --font: '0xProto Nerd Font'; /* change to '' for default discord font */
+    --code-font: '0xProto Nerd Font'; /* change to '' for default discord font */
+    font-weight: 300; /* text font weight. 300 is light, 400 is normal. DOES NOT AFFECT BOLD TEXT */
+    letter-spacing: -0.05ch; /* decreases letter spacing for better readability. recommended on monospace fonts.*/
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* animation/transition options */
+    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+
+    /* top bar options */
+    --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: off; /* off: default window controls, on: custom window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: off; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url(''); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --custom-dms-background: off; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url(''); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(--bg-3); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+
+    /* unrounding options */
+    --unrounding: on; /* off: default, on: remove rounded corners from panels */
+    --round-pfp: off; /* off: square profile pictures, on: rounded profile pictures (Discord default) */
+    --remove-pfp-decor: off; /* off: default, on: remove profile picture decorations */
+
+    /* styling options */
+    --custom-spotify-bar: on; /* off: default, on: custom text-like spotify progress bar */
+    --ascii-titles: on; /* off: default, on: use ascii font for titles at the start of a channel */
+    --ascii-loader: system24; /* off: default, system24: use system24 ascii loader, cats: use cats loader */
+
+    /* panel labels */
+    --panel-labels: on; /* off: default, on: add labels to panels */
+    --label-color: oklch(80% 0.12 185); /* color of labels (bright aqua) */
+    --label-hover-color: oklch(93% 0.07 185); /* color of labels when panel hovered (pale aqua) */
+    --label-font-weight: 400; /* font weight of labels */
+}
+
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: midnight custom colors */
+
+    /* text colors */
+    --text-0: var(--bg-4); /* text on colored elements */
+    --text-1: oklch(95% 0 0); /* other normally white text */
+    --text-2: oklch(85% 0 0); /* headings and important text */
+    --text-3: oklch(75% 0 0); /* normal text */
+    --text-4: oklch(60% 0 0); /* icon buttons and channels */
+    --text-5: oklch(40% 0 0); /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: oklch(24% 0 0); /* dark buttons when clicked */
+    --bg-2: oklch(17% 0 0); /* dark buttons */
+    --bg-3: oklch(0% 0 0); /* spacing, secondary elements */
+    --bg-4: oklch(0% 0 0); /* main background color */
+    --hover: oklch(54% 0 0 / 0.1); /* channels and buttons when hovered */
+    --active: oklch(54% 0 0 / 0.2); /* channels and buttons when clicked or selected */
+    --active-2: oklch(54% 0 0 / 0.3); /* extra state for transparent buttons */
+    --message-hover: var(--hover); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: var(--purple-1); /* links and other accent text */
+    --accent-2: var(--purple-2); /* small accent elements */
+    --accent-3: var(--purple-3); /* accent buttons */
+    --accent-4: var(--purple-4); /* accent buttons when hovered */
+    --accent-5: var(--purple-5); /* accent buttons when clicked */
+    --accent-new: var(--red-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #40a258 for default */
+    --dnd: var(--red-2); /* change to #d83a41 for default */
+    --idle: var(--yellow-2); /* change to #cc954c for default */
+    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --offline: var(--text-4); /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: var(--hover); /* general light border color */
+    --border: oklch(45% 0.08 195); /* general normal border color (dark teal) */
+    --border-hover: var(--accent-2); /* border color of panels when hovered */
+    --button-border: hsl(220, 0%, 100%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(75% 0.13 0);
+    --red-2: oklch(70% 0.13 0);
+    --red-3: oklch(65% 0.13 0);
+    --red-4: oklch(60% 0.13 0);
+    --red-5: oklch(55% 0.13 0);
+
+    --green-1: oklch(75% 0.12 170);
+    --green-2: oklch(70% 0.12 170);
+    --green-3: oklch(65% 0.12 170);
+    --green-4: oklch(60% 0.12 170);
+    --green-5: oklch(55% 0.12 160);
+
+    --blue-1: oklch(75% 0.11 215);
+    --blue-2: oklch(70% 0.11 215);
+    --blue-3: oklch(65% 0.11 215);
+    --blue-4: oklch(60% 0.11 215);
+    --blue-5: oklch(55% 0.11 215);
+
+    --yellow-1: oklch(80% 0.12 90);
+    --yellow-2: oklch(75% 0.12 90);
+    --yellow-3: oklch(70% 0.12 90);
+    --yellow-4: oklch(65% 0.12 90);
+    --yellow-5: oklch(60% 0.12 90);
+
+    --purple-1: oklch(75% 0.12 310);
+    --purple-2: oklch(70% 0.12 310);
+    --purple-3: oklch(65% 0.12 310);
+    --purple-4: oklch(60% 0.12 310);
+    --purple-5: oklch(55% 0.12 310);
+}
+
+/* ===== tui tweaks (custom) — delete from here to the end to revert ===== */
+body {
+    --tui-line: var(--border); /* dark teal, matches panel borders */
+    --tui-glow: var(--label-color); /* bright aqua, matches panel labels */
+    --tui-dim: var(--text-5);
+}
+
+/* ---- file-tree nav: servers and folders as a directory listing ---- */
+:root,
+body {
+    --custom-guild-list-width: 240px !important;
+    /* widen the whole sidebar by the same amount so the channel list keeps its ~307px */
+    --custom-guild-sidebar-width: calc(240px + 307px) !important;
+}
+.guilds__5e434 [class*='scroller_ef3116'] {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+.guilds__5e434 [class*='scroller_ef3116'] > .stack_dbd263,
+.guilds__5e434 [aria-label='Servers'],
+.folderGuildsList__48112 {
+    gap: 0 !important;
+}
+/* every row: [tree glyph][tiny icon][name] */
+.guilds__5e434 .listItem__650eb,
+.guilds__5e434 .folderGroup__48112 {
+    width: 100% !important;
+}
+.guilds__5e434 .listItem__650eb {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    height: 24px !important;
+    margin: 0 !important;
+    padding-left: 8px;
+    box-sizing: border-box;
+    font-family: var(--font), monospace;
+    font-size: 1rem; /* follows Discord's Chat Font Scaling, same as chat */
+}
+.guilds__5e434 .listItem__650eb:hover {
+    background: var(--hover);
+}
+.guilds__5e434 .listItem__650eb > span:not(.hiddenVisually_b18fe2) {
+    zoom: 0.45;
+    flex: none;
+}
+/* tree glyphs */
+.guilds__5e434 .listItem__650eb::before {
+    white-space: pre;
+    color: var(--tui-line);
+    flex: none;
+}
+[aria-label='Servers'] > .listItem__650eb::before,
+[aria-label='Servers'] > .folderGroup__48112 > .listItem__650eb::before {
+    content: '├─ ';
+}
+[aria-label='Servers'] > .listItem__650eb:last-child::before,
+[aria-label='Servers'] > .folderGroup__48112:last-child > .listItem__650eb::before {
+    content: '└─ ';
+}
+.folderGuildsList__48112 > .listItem__650eb::before {
+    content: '│  ├─ ';
+}
+.folderGuildsList__48112 > .listItem__650eb:last-child::before {
+    content: '│  └─ ';
+}
+.folderGroup__48112:last-child .folderGuildsList__48112 > .listItem__650eb::before {
+    content: '   ├─ ';
+}
+.folderGroup__48112:last-child .folderGuildsList__48112 > .listItem__650eb:last-child::before {
+    content: '   └─ ';
+}
+/* server names: reveal discord's screen-reader tooltip copy as a label */
+.guilds__5e434 .listItem__650eb > .hiddenVisually_b18fe2 {
+    position: static !important;
+    clip: auto !important;
+    clip-path: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 0 8px !important;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.guilds__5e434 .listItem__650eb > .hiddenVisually_b18fe2 > div {
+    font: inherit !important;
+    color: var(--text-4) !important;
+}
+.guilds__5e434 .listItem__650eb > .hiddenVisually_b18fe2 > div > :not(.rowGuildName_b1f768),
+.guilds__5e434 .rowGuildName_b1f768 > :not(.guildNameText_b1f768) {
+    display: none !important;
+}
+.guilds__5e434 .listItem__650eb .guildNameText_b1f768 {
+    display: block;
+    font: inherit !important;
+    color: inherit !important; /* take the row color (amber / gray / aqua) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: none !important;
+}
+/* top-level servers (not in a folder): warm amber so they stand apart from folders */
+[aria-label='Servers'] > .listItem__650eb > .hiddenVisually_b18fe2 > div {
+    color: oklch(80% 0.11 75) !important;
+}
+.guilds__5e434 .listItem__650eb:hover > .hiddenVisually_b18fe2 > div,
+.guilds__5e434 .listItem__650eb:has([aria-selected='true']) > .hiddenVisually_b18fe2 > div {
+    color: var(--tui-glow) !important;
+}
+.guilds__5e434 .listItem__650eb:has([aria-selected='true']) {
+    background: var(--active);
+}
+/* home button = root of the tree */
+[data-guilds-bar-home] .listItem__650eb::after {
+    content: '~/home';
+    margin-left: 8px;
+    color: var(--tui-glow);
+}
+/* folders: ▸ name/ (collapsed), ▾ name/ (open); the folder button stays as an invisible click target */
+.folderGroupBackground__48112 {
+    display: none !important;
+}
+.folderHeader__48112 {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+}
+.folderButton__48112 {
+    position: absolute !important;
+    inset: 0;
+    width: auto !important;
+    height: auto !important;
+}
+.folderButton__48112 > .wrapper_cc5dd2 {
+    display: none !important;
+}
+.folderHeader__48112::after {
+    content: '\f07b  ' attr(data-dnd-name) '/';
+    display: block;
+    line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-3);
+    pointer-events: none;
+}
+.isExpanded__48112 .folderHeader__48112::after {
+    content: '\f07c  ' attr(data-dnd-name) '/';
+    color: var(--tui-glow);
+}
+/* unnamed folders: discord lists the servers, so show them shell brace-expansion style */
+.folderHeader__48112[data-dnd-name*=', ']::after {
+    content: '\f07b  {' attr(data-dnd-name) '}/';
+    color: var(--text-5);
+    font-style: italic;
+}
+.isExpanded__48112 .folderHeader__48112[data-dnd-name*=', ']::after {
+    content: '\f07c  {' attr(data-dnd-name) '}/';
+}
+.folderGroup__48112 > .listItem__650eb:hover .folderHeader__48112::after {
+    color: var(--tui-glow);
+}
+.folderGuildsList__48112 {
+    height: auto !important;
+}
+/* separator + bottom buttons as shell commands */
+.guilds__5e434 .guildSeparator__252b6 {
+    width: 100% !important;
+    height: 1px !important;
+    background: var(--tui-line) !important;
+    opacity: 0.6;
+}
+.guilds__5e434 [class*='scroller_ef3116'] > .tutorialContainer__650eb {
+    margin-top: 8px;
+}
+.guilds__5e434 [class*='scroller_ef3116'] > .tutorialContainer__650eb > .listItem__650eb::after {
+    content: '$ mkdir new-server';
+    margin-left: 8px;
+    color: var(--text-5);
+}
+.guilds__5e434 [class*='scroller_ef3116'] > .listItem__650eb:last-child::after {
+    content: '$ cd /discover';
+    margin-left: 8px;
+    color: var(--text-5);
+}
+.guilds__5e434 [class*='scroller_ef3116'] > :is(.tutorialContainer__650eb > .listItem__650eb, .listItem__650eb:last-child):hover::after {
+    color: var(--tui-glow);
+}
+
+/* selected/unread server marker: square teal bar */
+.item__58105 {
+    background-color: var(--tui-glow) !important;
+    border-radius: 0 !important;
+}
+
+/* messages: irc-style <username> and [timestamp] */
+.username_c19a55::before {
+    content: '<';
+    color: var(--tui-dim);
+}
+/* closing '>' replaces discord's ':' separator (username::after is used by discord for name gradients) */
+.headerText_c19a55 > .separator_c19a55 {
+    font-size: 0 !important;
+    position: static !important;
+    display: inline !important;
+    width: auto !important;
+    opacity: 1 !important;
+}
+.headerText_c19a55 > .separator_c19a55::before {
+    content: '>';
+    font-size: 1rem;
+    color: var(--tui-dim);
+}
+.timestamp_c19a55 time::before {
+    content: '[';
+}
+.timestamp_c19a55 time::after {
+    content: ']';
+}
+/* compact mode squeezes timestamps into 36px; let them size to the font instead of wrapping */
+.timestamp_c19a55 {
+    width: auto !important;
+    white-space: nowrap !important;
+}
+
+/* text cursor + selection highlight */
+textarea,
+[contenteditable='true'] {
+    caret-color: var(--tui-glow);
+}
+::selection {
+    background: var(--tui-glow);
+    color: #000;
+}
+
+/* square teal scrollbars */
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+    --scrollbar-auto-thumb: var(--tui-line) !important;
+    --scrollbar-thin-thumb: var(--tui-line) !important;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--tui-line) !important;
+    border-radius: 0 !important;
+}
+
+/* ---- channel list: irssi/weechat-style activity ---- */
+/* read channels recede */
+.wrapper__2ea32:where(:not(.modeUnreadImportant__2ea32, .modeSelected__2ea32, .modeMuted__2ea32)) :is(.name__2ea32, .icon__2ea32) {
+    color: oklch(50% 0 0) !important;
+}
+/* unread channels: bold aqua, teal glow, aqua bar instead of the tiny dot */
+.wrapper__2ea32.modeUnreadImportant__2ea32 .link__2ea32 {
+    background: linear-gradient(to right, color-mix(in oklch, var(--tui-line), transparent 55%), transparent 70%);
+}
+.wrapper__2ea32.modeUnreadImportant__2ea32 :is(.name__2ea32, .icon__2ea32) {
+    color: var(--tui-glow) !important;
+}
+.wrapper__2ea32.modeUnreadImportant__2ea32 .name__2ea32 {
+    font-weight: 700 !important;
+}
+.unread__2ea32 {
+    background: var(--tui-glow) !important;
+    border-radius: 0 !important;
+    width: 3px !important;
+    height: 18px !important;
+    margin-left: -2px !important;
+}
+/* hovering any channel brightens it */
+.wrapper__2ea32:hover:not(.modeUnreadImportant__2ea32) :is(.name__2ea32, .icon__2ea32) {
+    color: var(--text-2) !important;
+}
+/* selected channel: white text, aqua edge */
+.wrapper__2ea32.modeSelected__2ea32 .link__2ea32 {
+    box-shadow: inset 2px 0 0 var(--tui-glow);
+}
+.wrapper__2ea32.modeSelected__2ea32 :is(.name__2ea32, .icon__2ea32) {
+    color: var(--text-1) !important;
+}
+/* mention counts: square amber badges */
+.numberBadge__2ea32 {
+    background: oklch(80% 0.11 75) !important;
+    color: #000 !important;
+    border-radius: 0 !important;
+    font-family: var(--font), monospace !important;
+    font-weight: 700 !important;
+}
+
+/* channel names follow Discord's Chat Font Scaling too (discord hard-codes them in px) */
+.wrapper__2ea32 .name__2ea32,
+.wrapper__2ea32 .link__2ea32 {
+    font-size: 1rem !important;
+}
+/* the actual text is an inner span that discord pins at 16px */
+.wrapper__2ea32 .name__2ea32 * {
+    font-size: inherit !important;
+}
+/* people in voice channels (pinned at 14px) */
+.sidebarList__5e434 .username__07f91 {
+    font-size: 1rem !important;
+}
+/* category headers: scale with chat too, a touch smaller than channel names */
+.wrapper__29444 .name__29444 {
+    font-size: 0.9rem !important;
+}
+
+/* panel labels: scale with chat font instead of a fixed 16px, re-centered on the thinner border */
+.guilds__5e434,
+.panels__5e434,
+.sidebarList__5e434,
+.subtitleContainer_f75fb0,
+.messagesWrapper__36d07,
+.channelTextArea_f75fb0,
+.content_f75fb0 > .membersWrap_c8ffbb,
+.container_c8ffbb,
+.container__133bf > .container__9293f,
+.peopleColumn__133bf,
+.nowPlayingColumn__133bf,
+.container__01ae2 > .container__9293f,
+.callContainer_cb9592 {
+    &::after {
+        font-size: 1.1rem !important;
+        top: calc(-0.55lh - var(--border-thickness) / 2) !important;
+        line-height: 1.1 !important;
+    }
+}

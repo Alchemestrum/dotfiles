@@ -1,0 +1,2 @@
+com.rustdesk.RustDesk
+dev.vencord.Vesktop

@@ -1,79 +1,75 @@
 # dotfiles
 
-My Arch Linux / Hyprland desktop configuration.
-
-## Screenshot
-
-<!-- Add a screenshot here after uploading one to the repo -->
+My Arch Linux desktop (Hyprland + KDE Plasma): configs, package lists and a script that rebuilds the whole system from a fresh Arch base install.
 
 ## Stack
 
 | Category | Tool |
 |---|---|
-| Compositor | Hyprland |
+| Compositor | Hyprland (Lua config) / KDE Plasma (Wayland) |
 | Status bar | Waybar |
 | Terminal | Kitty |
 | Shell | Bash |
-| Launcher | Wofi |
-| Wallpaper | swww |
+| Launcher | Rofi |
+| Wallpaper | awww |
+| Notifications | Dunst |
+| Idle / lock | hypridle + hyprlock |
 | Desktop widgets | eww |
 | Logout menu | wlogout |
 | Editor | Neovim (LazyVim) |
-| Fonts | 0xProto Nerd Font, JetBrains Mono Nerd Font |
-
-## Theme
-
-Cyberpunk — dark background with purple (`#b450ff`) accents and neon green terminal text.
+| File managers | Superfile, Ranger, Dolphin |
+| Login screen | SDDM (custom `hacker-theme`) |
 
 ## Widgets (workspace 6)
 
-Two eww widgets that appear only on workspace 6 (right monitor) and sit behind all windows:
+Two eww widgets that appear only on workspace 6 and sit behind all windows:
 
-- **System** — CPU temp, GPU temp, RAM usage with live progress bars (updates every 3s)
-- **Weather** — 7-day forecast for in configuration via [Open-Meteo](https://open-meteo.com) (no API key required, updates every 30min)
+- **System**: CPU temp, GPU temp, RAM usage with live progress bars (updates every 3s)
+- **Weather**: 7-day forecast via [Open-Meteo](https://open-meteo.com) (no API key; set your coordinates in `weather.sh`)
 
-## Hardware assumptions
+## Layout
 
-This config is tuned for a dual-monitor AMD setup:
+| Path | What it is |
+|---|---|
+| `manifest.txt` | Every file/dir backed up from `$HOME` |
+| `system-manifest.txt` | System files backed up (`/etc/pacman.conf`, journald cap, syslog-ng, SDDM theme) |
+| `home/` | Copies of the `manifest.txt` paths, mirroring `$HOME` |
+| `system/` | Copies of the `system-manifest.txt` paths, mirroring `/` |
+| `packages/native.txt` | Explicitly installed repo packages (`pacman -Qqen`) |
+| `packages/aur.txt` | Explicitly installed AUR packages (`pacman -Qqem`) |
+| `services/` | Enabled system units and my own systemd user units |
+| `groups.txt` | My user's group memberships |
 
-- `DP-1` — primary monitor (2560x1440 @ 120Hz)
-- `DP-3` — secondary monitor (1920x1080 @ 144Hz), workspaces 6–10
-- AMD CPU (`k10temp`) and discrete AMD GPU (`amdgpu`)
+## Restore on a fresh Arch install
 
-The install script auto-detects the correct hwmon paths for CPU/GPU temps. Monitor names may need adjusting in `~/.config/hypr/hyprland.conf` after install.
-
-## Install
-
-> Requires a fresh Arch Linux install with an AUR helper not yet set up. The script installs `yay` automatically.
+From a minimal Arch base install (base, linux, linux-firmware, amd-ucode, networkmanager, sudo) with networking up:
 
 ```bash
-git clone https://github.com/exhahe/dotfiles ~/dotfiles
-cd ~/dotfiles
-chmod +x install.sh
-./install.sh
+sudo pacman -S --needed git
+git clone https://github.com/Alchemestrum/dotfiles.git ~/dotfiles
+cd ~/dotfiles && ./install.sh
 ```
 
-The script will:
+The script:
 
-1. Update the system
-2. Install `yay` if not present
-3. Install all pacman and AUR packages
-4. Deploy all configs (backing up any existing files as `.bak`)
-5. Auto-detect AMD CPU/GPU hwmon paths and patch eww config
-6. Install LazyVim
+1. Restores `pacman.conf` (multilib) and updates the system
+2. Installs every repo package still available (and lists any that were dropped)
+3. Builds `yay`, then **shows the AUR list and asks before installing**. yay still shows each PKGBUILD for review
+4. Restores dotfiles, then system files (existing files are kept as `.bak`)
+5. Enables system services and user units (it skips units whose program isn't present yet)
+6. Restores group membership and patches eww's hwmon paths for this hardware
 
-### Manual steps after install
+It then prints the manual steps: fstab mounts, weather coordinates, monitor names and secrets.
 
-1. Mount your wallpaper drive and verify the path in `~/.config/hypr/hyprland.conf`
-2. Adjust monitor names if they differ from `DP-1` / `DP-3`
-3. Run `nvim` once to let LazyVim download plugins
-4. Launch Discord, then run `betterdiscordctl install`
+**Never in this repo** (it's public): SSH/GPG keys, the `pass` store, mail configs, bot tokens/webhooks, browser profiles. Restore those from a private backup.
 
-## Updating your dotfiles
+## Backing up
 
-After making changes to any config:
+After changing anything:
 
 ```bash
 ~/dotfiles/backup.sh
-cd ~/dotfiles && git add -A && git commit -m "update" && git push
+cd ~/dotfiles && git add -A && git commit -m "backup: $(date +%F)" && git push
 ```
+
+`backup.sh` re-copies everything in the manifests, regenerates the package, service and group lists, scrubs the weather coordinates, and runs a **secrets scan**. If it finds a key, token, password, email address or private IP, it stops before you commit. To back up something new, add its path to `manifest.txt`.

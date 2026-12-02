@@ -1,0 +1,58 @@
+# Paths backed up from $HOME, one per line (files or directories).
+# backup.sh copies them into home/, install.sh copies them back.
+#
+# NEVER add: .ssh .gnupg .password-store .mbsyncrc .msmtprc .config/neomutt or
+#            browser profiles.
+# This repo is PUBLIC; backup.sh runs a secrets scan before you commit.
+
+# Shell / git
+.bashrc
+.bash_profile
+.dircolors
+.gitconfig
+
+# Hyprland stack
+.config/hypr
+.config/waybar
+.config/eww
+.config/wlogout
+.config/dunst
+.config/rofi
+
+# Terminal / TUI apps
+.config/kitty
+.config/nvim
+.config/superfile
+.config/ranger
+.config/cava
+.config/btop
+.config/fastfetch
+.config/mpv
+.config/newsboat/config
+.config/newsboat/urls
+
+# KDE Plasma
+.config/kdeglobals
+.config/kglobalshortcutsrc
+.config/kwinrc
+.config/kwinrulesrc
+.config/plasmarc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+
+# Vesktop (Discord client, user Flatpak; installed by install.sh from packages/flatpak.txt)
+# Custom system24 TUI theme + Vencord plugin settings + app settings.
+# NEVER add the whole vesktop dir: sessionData/ holds your Discord login.
+.var/app/dev.vencord.Vesktop/config/vesktop/themes/system24.theme.css
+.var/app/dev.vencord.Vesktop/config/vesktop/settings/settings.json
+.var/app/dev.vencord.Vesktop/config/vesktop/settings.json
+
+# Personal scripts
+.local/bin/vpnbrowser-up
+.local/bin/vpnbrowser-down
+.local/bin/vpnbrowser-launch
+.local/bin/vpnbrowser-purge
+
+# systemd user units (enablement is tracked in services/user.txt)
+
+# Desktop entries
+.local/share/applications/steam.desktop

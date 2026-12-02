@@ -1,0 +1,11 @@
+# System paths backed up into system/ (absolute paths, files or directories).
+# install.sh restores them with sudo, keeping a .bak of anything it replaces.
+#
+# Deliberately NOT included: /etc/fstab (disk UUIDs are machine-specific),
+# /etc/hostname, mirrorlist, anything under /etc/ssh or with credentials.
+
+/etc/pacman.conf
+/etc/systemd/journald.conf.d/size.conf
+/etc/syslog-ng/syslog-ng.conf
+/etc/sddm.conf.d/theme.conf
+/usr/share/sddm/themes/hacker-theme

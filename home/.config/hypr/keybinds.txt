@@ -1,0 +1,63 @@
+━━━━━━━━━━  APPS  ━━━━━━━━━━
+                          Tip: Caps Lock works as Super
+Super + Return            Terminal (kitty)
+Super + D                 App launcher (rofi)
+Super + E                 File manager (Dolphin)
+Super + Shift + E         Terminal file manager (spf / Superfile)
+Super + X                 Kali shell (Kali container; GUI apps open as normal windows)
+Super + Shift + X         Kali Firefox ESR (own profile; reaches HTB boxes via the Kali VPN)
+Super + F                 Browser (LibreWolf)
+Super + N                 RSS reader (newsboat)
+Super + Shift + M         Email: sync Gmail, then open neomutt
+Super + Shift + A         Now Playing (Spotify track + cava visualizer)
+Super + /                 This cheat sheet
+━━━━━━━━━━  WINDOWS  ━━━━━━━━━━
+Super + C                 Close window
+Super + V                 Toggle floating
+Super + P                 Pseudo-tile (dwindle)
+Super + T                 Toggle split direction (dwindle)
+Super + Arrows / H J K L  Move focus
+Super + Shift + H J K L   Move window
+Super + Left-drag         Move window with mouse
+Super + Right-drag        Resize window with mouse
+━━━━━━━━━━  WORKSPACES  ━━━━━━━━━━
+Super + 1–8               Switch workspace   (1–3 LG · 4–8 Asus)
+Super + Shift + 1–8       Move window to workspace
+Super + Scroll            Cycle through workspaces
+Super + S                 Show/hide scratchpad (special:magic)
+Super + Ctrl + S          Send window to scratchpad
+                          ws 8 = Spotify · ws 6 = eww widgets (Asus)
+━━━━━━━━━━  GAMING / STREAMING  ━━━━━━━━━━
+Shift + F8                Toggle focus-follows-mouse (hover = focus)
+                          amber toast = ON · teal toast = OFF
+                          Use for WoW multiboxing; resets on reload
+                          WoW main → ws 2 (LG) · WoW alt → ws 4 (Asus)
+Super + F12               Toggle capture-card output (HD60, HDMI-A-2)
+                          amber = ON · teal = OFF · ws 9, cursor can't reach
+                          OBS: use "Windowed Projector" → auto fullscreen there
+━━━━━━━━━━  SYSTEM  ━━━━━━━━━━
+Super + Shift + S         Screenshot region → clipboard + ~/Pictures/Screenshots + /tmp/clip.png
+Super + .                 Emoji picker (copies emoji, paste with Ctrl+Shift+V)
+Super + Ctrl + L          Lock screen
+Super + M                 Exit Hyprland / log out
+Volume / Mute / Mic keys  Audio (wpctl)
+Brightness keys           Screen brightness
+Media keys                Play / pause / next / previous (playerctl)
+━━━━━━━━━━  IAMB (TEXTING)  ━━━━━━━━━━
+                          Esc first = normal mode for : commands
+:dms  /  :rooms           Chat list (j / k to move, Enter to open)
+i                         Start typing a message
+Enter                     Send message (while typing)
+Esc                       Stop typing → normal mode
+j / k                     Scroll / select messages
+:reply                    Reply to selected message (then i to type)
+:react 👍                React to selected message (or :react joy)
+:upload /tmp/clip.png     Send last Super+Shift+S screenshot
+:upload ~/path/file       Send photo / video / file
+:open                     Open selected attachment (video → mpv)
+:download                 Save attachment → ~/Downloads/iamb
+Ctrl + O  /  Ctrl + I     Back / forward between views
+:q                        Close view (quits iamb if it's the last one)
+Ctrl + Shift + =  /  -    Bigger / smaller text (kitty, Backspace = reset)
+                          Bridge room: set-active after using web Messages
+                          Bridge room: start-chat +1555... = new conversation

@@ -1,69 +1,116 @@
 #!/bin/bash
-# Syncs live configs into the dotfiles directory.
-# Run this any time you make changes you want to preserve.
-# Then: git add -A && git commit -m "update" && git push
+# ============================================================
+# Snapshot this machine into the dotfiles repo.
+#   - copies every path in manifest.txt        -> home/
+#   - copies every path in system-manifest.txt -> system/
+#   - regenerates package, service and group lists
+#   - runs a secrets scan (this repo is PUBLIC)
+# Run it whenever you change something you want to keep, then commit + push.
+# ============================================================
 
 set -e
 DOTS="$(cd "$(dirname "$0")" && pwd)"
 
-sync() {
-    local src="$1" dst="$2"
-    mkdir -p "$(dirname "$dst")"
-    cp -f "$src" "$dst"
-}
+RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; NC='\033[0m'
+info()    { echo -e "${CYAN}→ $*${NC}"; }
+success() { echo -e "${GREEN}✓ $*${NC}"; }
+warn()    { echo -e "${YELLOW}! $*${NC}"; }
+die()     { echo -e "${RED}✗ $*${NC}"; exit 1; }
 
-syncdir() {
-    local src="$1" dst="$2"
-    mkdir -p "$dst"
-    cp -a "$src/." "$dst/"
-}
+# Read a manifest, skipping comments and blank lines.
+entries() { grep -vE '^\s*(#|$)' "$1"; }
 
-echo "→ Syncing configs..."
+# ── 1. Dotfiles ──────────────────────────────────────────────────────────────
 
-# Hyprland
-sync ~/.config/hypr/hyprland.conf           "$DOTS/config/hypr/hyprland.conf"
-sync ~/.config/hypr/hyprpaper.conf          "$DOTS/config/hypr/hyprpaper.conf"
+info "Copying dotfiles..."
+rm -rf "$DOTS/home"
+while IFS= read -r p; do
+    if [[ -e "$HOME/$p" ]]; then
+        mkdir -p "$DOTS/home/$(dirname "$p")"
+        cp -a "$HOME/$p" "$DOTS/home/$p"
+    else
+        warn "missing, skipped: ~/$p"
+    fi
+done < <(entries "$DOTS/manifest.txt")
 
-# Waybar
-sync ~/.config/waybar/config                "$DOTS/config/waybar/config"
-sync ~/.config/waybar/style.css             "$DOTS/config/waybar/style.css"
-sync ~/.config/waybar/colors.css            "$DOTS/config/waybar/colors.css"
+# Don't nest other git repos (e.g. a plugin checkout) inside this one.
+find "$DOTS/home" -name .git -prune -exec rm -rf {} +
 
-# Kitty
-sync ~/.config/kitty/kitty.conf             "$DOTS/config/kitty/kitty.conf"
+# Scrub the weather location; install.sh reminds you to put yours back.
+WEATHER="$DOTS/home/.config/eww/scripts/weather.sh"
+[[ -f "$WEATHER" ]] && sed -i -E 's/latitude=[-0-9.]+&longitude=[-0-9.]+/latitude=LAT\&longitude=LON/' "$WEATHER"
 
-# eww
-sync ~/.config/eww/eww.yuck                 "$DOTS/config/eww/eww.yuck"
-sync ~/.config/eww/eww.scss                 "$DOTS/config/eww/eww.scss"
-sync ~/.config/eww/scripts/weather.sh       "$DOTS/config/eww/scripts/weather.sh"
-sync ~/.config/eww/scripts/workspace-watch.sh \
-                                            "$DOTS/config/eww/scripts/workspace-watch.sh"
+success "Dotfiles copied"
 
-# wlogout
-sync ~/.config/wlogout/layout               "$DOTS/config/wlogout/layout"
+# ── 2. System files ──────────────────────────────────────────────────────────
 
-# Shell
-sync ~/.bashrc                              "$DOTS/home/.bashrc"
-sync ~/.dircolors                           "$DOTS/home/.dircolors"
+info "Copying system files..."
+rm -rf "$DOTS/system"
+while IFS= read -r p; do
+    if [[ -r "$p" ]]; then
+        mkdir -p "$DOTS/system$(dirname "$p")"
+        cp -a "$p" "$DOTS/system$p"
+    else
+        warn "missing or unreadable, skipped: $p"
+    fi
+done < <(entries "$DOTS/system-manifest.txt")
+success "System files copied"
 
-# Neovim (full config directory)
-syncdir ~/.config/nvim                      "$DOTS/config/nvim"
+# ── 3. Package, service and group lists ──────────────────────────────────────
 
-# KDE
-sync ~/.config/kdeglobals                   "$DOTS/config/kde/kdeglobals"
-sync ~/.config/kglobalshortcutsrc          "$DOTS/config/kde/kglobalshortcutsrc"
-sync ~/.config/kwinrc                       "$DOTS/config/kde/kwinrc"
-sync ~/.config/kwinrulesrc                  "$DOTS/config/kde/kwinrulesrc"
-sync ~/.config/plasmarc                     "$DOTS/config/kde/plasmarc"
-[[ -f ~/.config/plasma-org.kde.plasma.desktop-appletsrc ]] && \
-    sync ~/.config/plasma-org.kde.plasma.desktop-appletsrc \
-         "$DOTS/config/kde/plasma-org.kde.plasma.desktop-appletsrc"
+info "Recording packages, services and groups..."
+mkdir -p "$DOTS/packages" "$DOTS/services"
 
-# Steam
-if [[ -f ~/.local/share/applications/steam.desktop ]]; then
-    sync ~/.local/share/applications/steam.desktop \
-         "$DOTS/local/share/applications/steam.desktop"
+# Explicitly installed only; dependencies get pulled in automatically.
+pacman -Qqen                          > "$DOTS/packages/native.txt"
+pacman -Qqem | { grep -v -- "-debug$" || true; } > "$DOTS/packages/aur.txt"
+
+# User-scope Flatpak apps (e.g. Vesktop); installed without sudo by install.sh.
+flatpak list --user --app --columns=application 2>/dev/null > "$DOTS/packages/flatpak.txt" || true
+
+# Enabled system units = symlinks in *.wants dirs, plus the display manager alias.
+{
+    find /etc/systemd/system -path '*.wants/*' -type l -printf '%f\n'
+    dm=$(readlink /etc/systemd/system/display-manager.service 2>/dev/null) && basename "$dm"
+} | sort -u > "$DOTS/services/system.txt"
+
+# Only units you wrote yourself (~/.config/systemd/user), not distro defaults.
+find "$HOME/.config/systemd/user" -path '*.wants/*' -type l -printf '%f\n' 2>/dev/null \
+    | sort -u > "$DOTS/services/user.txt"
+
+id -nG | tr " " "\n" | { grep -vx "$(id -un)" || true; } > "$DOTS/groups.txt"
+
+success "$(wc -l < "$DOTS/packages/native.txt") repo packages, $(wc -l < "$DOTS/packages/aur.txt") AUR packages, $(wc -l < "$DOTS/packages/flatpak.txt") Flatpaks,$(wc -l < "$DOTS/services/system.txt") system units, $(wc -l < "$DOTS/services/user.txt") user units"
+
+# ── 4. Secrets scan ──────────────────────────────────────────────────────────
+
+info "Scanning for secrets (repo is public)..."
+
+SECRET_PATTERNS='BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9_-]{20,}|xox[abpr]-|AKIA[0-9A-Z]{16}|discord(app)?\.com/api/webhooks|(password|passwd|api[_-]?key|secret)[[:space:]]*[:=][[:space:]]*[^[:space:]]{6,}|latitude=[-0-9]'
+EMAIL_PATTERN='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+IP_PATTERN='\b(10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|192\.168\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3})\b'
+# Known-safe matches: vpnbrowser's own namespace subnet + Proton's public DNS,
+# and generic addresses found in upstream LICENSE/README files.
+ALLOW='passwordField\.text|10\.200\.200\.[0-9]+|10\.2\.0\.1\b|noreply|@users\.noreply|example\.(com|org)|with\.rezky@gmail\.com'
+
+hits=$(
+    {
+        grep -rnIiE  "$SECRET_PATTERNS" "$DOTS/home" "$DOTS/system" 2>/dev/null
+        grep -rnIoE  "$EMAIL_PATTERN"   "$DOTS/home" "$DOTS/system" 2>/dev/null
+        grep -rnIoE  "$IP_PATTERN"      "$DOTS/home" "$DOTS/system" 2>/dev/null
+    } | grep -vE "$ALLOW" | sed "s|$DOTS/||" | sort -u
+) || true
+
+if [[ -n "$hits" ]]; then
+    echo "$hits"
+    die "Possible secrets/personal data found above. Fix or allowlist (ALLOW in backup.sh) before committing."
 fi
+success "Secrets scan clean"
 
-echo "✓ Done. Commit and push when ready:"
-echo "    cd $DOTS && git add -A && git commit -m 'update' && git push"
+# ── Done ─────────────────────────────────────────────────────────────────────
+
+echo ""
+git -C "$DOTS" status --short | head -40
+echo ""
+success "Backup complete. Review, then commit and push:"
+echo "    cd $DOTS && git add -A && git commit -m 'backup: $(date +%F)' && git push"

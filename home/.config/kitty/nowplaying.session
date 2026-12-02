@@ -1,0 +1,6 @@
+# kitty session for the Now Playing window (Super+Shift+A):
+# small live track header on top, cava visualizer below.
+new_tab Now Playing
+layout splits
+launch --title "Now Playing" /home/exhahe/.local/bin/nowplaying-header
+launch --title "Now Playing" --location=hsplit --bias=78 cava -p /home/exhahe/.config/cava/nowplaying

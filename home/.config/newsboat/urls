@@ -1,0 +1,29 @@
+# --- Security news ---
+https://feeds.feedburner.com/TheHackersNews "security"
+https://krebsonsecurity.com/feed/ "security"
+https://www.bleepingcomputer.com/feed/ "security"
+https://www.darkreading.com/rss.xml "security"
+https://www.schneier.com/feed/atom/ "security"
+https://isc.sans.edu/rssfeed_full.xml "security"
+https://news.sophos.com/en-us/feed/ "security"
+https://therecord.media/feed "security"
+https://grahamcluley.com/feed/ "security"
+https://www.cisa.gov/cybersecurity-advisories/all.xml "security"
+
+# --- Offensive security / research / CTF-adjacent ---
+https://portswigger.net/research/rss "security" "research"
+https://www.reddit.com/r/netsec/.rss "security" "research"
+https://googleprojectzero.blogspot.com/feeds/posts/default "security" "research"
+https://blog.talosintelligence.com/rss/ "security" "research"
+
+# --- CTF ---
+https://ctftime.org/event/list/upcoming/rss/ "ctf"
+
+# --- General tech news ---
+https://feeds.arstechnica.com/arstechnica/index "tech"
+https://news.ycombinator.com/rss "tech"
+https://www.wired.com/feed/rss "tech"
+
+# --- Linux / Arch ---
+https://lwn.net/headlines/rss "linux"
+https://www.phoronix.com/rss.php "linux"

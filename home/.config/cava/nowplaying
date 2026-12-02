@@ -1,0 +1,39 @@
+## cava config for the Now Playing window (Super+Shift+A).
+## Default `cava` (no -p) still uses its normal config.
+
+[general]
+framerate = 60
+autosens = 1
+# thin, gap-free bars -> fluid shape instead of blocks
+bar_width = 1
+bar_spacing = 0
+sleep_timer = 0
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+# bars grow up AND down from a centre line (waveform look)
+orientation = horizontal
+# mono: no mirrored left/right "pyramid"
+channels = mono
+mono_option = average
+
+[color]
+background = default
+gradient = 0
+# colour sweeps across frequency: bass violet -> lavender -> pink -> treble cyan
+horizontal_gradient = 1
+horizontal_gradient_color_1 = '#4b2a9b'
+horizontal_gradient_color_2 = '#7c5cd6'
+horizontal_gradient_color_3 = '#bb9af7'
+horizontal_gradient_color_4 = '#d8b8ff'
+horizontal_gradient_color_5 = '#f78cd7'
+horizontal_gradient_color_6 = '#7dcfff'
+
+[smoothing]
+# monstercat smoothing = flowing peaks; higher noise_reduction = slower, smoother fall
+monstercat = 1
+noise_reduction = 82
