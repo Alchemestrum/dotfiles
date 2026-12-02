@@ -53,9 +53,6 @@
 .local/bin/vpnbrowser-purge
 .local/bin/twitch-tui-chat
 
-# Source for twitch-tui-chat (Go). Token is read at runtime from
-# ~/.config/ex-chat/config.toml, which is NOT backed up.
-Projects/twitch-tui-chat
 
 # systemd user units (enablement is tracked in services/user.txt)
 
